@@ -3,6 +3,9 @@
 /deps
 /dist
 /target
+/config
+/data
+/temp
 /.idea
 build.properties
 .settings
