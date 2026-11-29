@@ -245,6 +245,18 @@ public class EngineTableControlPanel extends JPanel
 				return true;
 			}
 
+			/*
+			case FLATPAK:
+			{
+				if (ObjectUtils.isEmpty(settings.plan.packageName))
+				{
+					SwingUtils.error(this, language.getText("engine.add.error.image.blank"));
+					return false;
+				}
+				
+				return true;
+			}
+
 			case APPIMAGE:
 			{
 				if (ObjectUtils.isEmpty(settings.plan.packageName))
@@ -256,16 +268,7 @@ public class EngineTableControlPanel extends JPanel
 				return true;
 			}
 
-			case FLATPAK:
-			{
-				if (ObjectUtils.isEmpty(settings.plan.packageName))
-				{
-					SwingUtils.error(this, language.getText("engine.add.error.image.blank"));
-					return false;
-				}
-				
-				return true;
-			}
+			*/
 		}
 	}
 
@@ -275,7 +278,7 @@ public class EngineTableControlPanel extends JPanel
 		final JFormField<String> engineNameField = stringField(false, true);
 		EngineSettingsEditorPanel editorPanel = new EngineSettingsEditorPanel(new EngineSettings());
 		
-		Boolean doAdd = modal(this, language.getText("engine.add.title"), containerOf(dimension(450, 640), borderLayout(),
+		Boolean doAdd = modal(this, language.getText("engine.add.title"), containerOf(dimension(450, 450), borderLayout(),
 				node(BorderLayout.NORTH, gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, language.getInteger("engine.settings.labelwidth")), 
 					gui.formField("engine.add.form.name", engineNameField)
 				)),
@@ -332,7 +335,7 @@ public class EngineTableControlPanel extends JPanel
 		final JFormField<String> engineNameField = stringField(false, true);
 		EngineSettingsEditorPanel editorPanel = new EngineSettingsEditorPanel(new EngineSettings(settings));
 		
-		Boolean doCopy = modal(this, language.getText("engine.copy.title"), containerOf(dimension(450, 640), borderLayout(),
+		Boolean doCopy = modal(this, language.getText("engine.copy.title"), containerOf(dimension(450, 450), borderLayout(),
 				node(BorderLayout.NORTH, gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, language.getInteger("engine.settings.labelwidth")), 
 					gui.formField("engine.copy.form.name", engineNameField)
 				)),
@@ -361,7 +364,7 @@ public class EngineTableControlPanel extends JPanel
 		
 		EngineSettingsEditorPanel editorPanel = new EngineSettingsEditorPanel(new EngineSettings(settings));
 		
-		Boolean doSave = modal(this, language.getText("engine.edit.title"), containerOf(dimension(450, 640), borderLayout(),
+		Boolean doSave = modal(this, language.getText("engine.edit.title"), containerOf(dimension(450, 450), borderLayout(),
 				node(BorderLayout.CENTER, scroll(editorPanel))
 			),
 			gui.createChoiceFromLanguageKey("engine.edit.choice.save", (Boolean)true),

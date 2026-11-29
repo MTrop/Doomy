@@ -26,6 +26,7 @@ import net.mtrop.doomy.commands.engine.EngineAddCommand;
 import net.mtrop.doomy.commands.engine.EngineConfigCommand;
 import net.mtrop.doomy.commands.engine.EngineCopyCommand;
 import net.mtrop.doomy.commands.engine.EngineListCommand;
+import net.mtrop.doomy.commands.engine.EnginePlanCommand;
 import net.mtrop.doomy.commands.engine.EngineRemoveCommand;
 import net.mtrop.doomy.commands.engine.EngineRenameCommand;
 import net.mtrop.doomy.commands.engine.EngineSetupCommand;
@@ -34,6 +35,7 @@ import net.mtrop.doomy.commands.engine.config.EngineConfigGetCommand;
 import net.mtrop.doomy.commands.engine.config.EngineConfigListCommand;
 import net.mtrop.doomy.commands.engine.config.EngineConfigRemoveCommand;
 import net.mtrop.doomy.commands.engine.config.EngineConfigSetCommand;
+import net.mtrop.doomy.commands.engine.plan.EnginePlanSetCommand;
 import net.mtrop.doomy.commands.engine.template.EngineTemplateAddCommand;
 import net.mtrop.doomy.commands.engine.template.EngineTemplateConfigCommand;
 import net.mtrop.doomy.commands.engine.template.EngineTemplateListCommand;
@@ -103,6 +105,7 @@ public interface DoomyCommand
 	static final String CONFIG = "config";
 	static final String ENV = "env";
 	static final String ENGINE = "engine";
+	static final String PLAN = "plan";
 	static final String TEMPLATE = "template";
 	static final String IWAD = "iwad";
 	static final String WAD = "wad";
@@ -234,6 +237,13 @@ public interface DoomyCommand
 				return new EngineRenameCommand();
 			else if (matchArgument(args, SETUP))
 				return new EngineSetupCommand();
+			else if (matchArgument(args, PLAN))
+			{
+				if (matchArgument(args, SET))
+					return new EnginePlanSetCommand();
+				else
+					return new EnginePlanCommand();
+			}
 			else if (matchArgument(args, CONFIG))
 			{
 				if (matchArgument(args, LIST))

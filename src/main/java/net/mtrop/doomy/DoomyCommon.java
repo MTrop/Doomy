@@ -403,6 +403,9 @@ public final class DoomyCommon
 			wrapPrint(handler, 80, 40, "      get [name] [setting]              Prints the value of setting called [setting] on the engine profile named [name].");
 			wrapPrint(handler, 80, 40, "      set [name] [setting] [value]      Sets the value of setting called [setting] to [value] on the engine profile named [name].");
 			wrapPrint(handler, 80, 40, "      remove [name] [setting]           Removes an engine template setting called [setting].");
+			wrapPrint(handler, 80, 40, "    plan");
+			wrapPrint(handler, 80, 40, "      [name]                            Prints engine execution plan info and setting names.");
+			wrapPrint(handler, 80, 40, "      set [name] [setting] [value]      Sets the value of an execution plan setting.");
 			wrapPrint(handler, 80, 40, "    template");
 			wrapPrint(handler, 80, 40, "      list                              List all stored engine templates.");
 			wrapPrint(handler, 80, 45, "        [phrase]                          ...that contain [phrase].");

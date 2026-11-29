@@ -133,6 +133,7 @@ public final class EngineConfigManager
 				}	
 			}
 		}
+		out.plan = plan;
 		return out;
 	}
 	
@@ -153,8 +154,13 @@ public final class EngineConfigManager
 	 */
 	public EngineSettings getEngineSettings(long id)
 	{
+		ExecutionPlan plan = engineExecutionPlanManager.getByEngineId(id);
+		
+		if (plan == null)
+			throw new RuntimeException("INTERNAL ERROR: No plan for engineId " + id);
+		
 		return createSettings(
-			engineExecutionPlanManager.getByEngineId(id),
+			plan,
 			connection.getResult(EngineSettingEntry.class, QUERY_SETTING_LIST, id, "%")
 		);
 	}

@@ -1,4 +1,5 @@
 INSERT INTO ExecutionPlans
+SELECT
 	settings.engineId,
 	settings.dosboxPresent AS planTypeId, -- 0 is RAW, 1 is DOSBOX
 	settings.workDir,
@@ -13,11 +14,11 @@ INSERT INTO ExecutionPlans
 		w.value AS workDir,
 		(CASE WHEN d.name IS NULL THEN 0 ELSE 1 END) AS dosboxPresent,
 		d.value AS packageName,
-		NULL AS packageCommandLine,
+		'' AS packageCommandLine,
 		c.value AS clientName,
 		s.value AS setupName,
 		v.value AS serverName,
-		l.value AS commandLine
+		(CASE WHEN l.value IS NULL THEN '' ELSE l.value END) AS commandLine
 		FROM Engines e
 		LEFT JOIN EngineSettings d ON e.id = d.engineId AND d.name = 'dosbox.path'
 		LEFT JOIN EngineSettings w ON e.id = w.engineId AND w.name = 'work.dir'

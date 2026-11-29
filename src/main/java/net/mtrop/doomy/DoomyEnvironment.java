@@ -286,7 +286,7 @@ public final class DoomyEnvironment
 		@Override
 		public String getSystemTempPath()
 		{
-			return OSUtils.getTempDirectoryPath();
+			return DoomyEnvironment.getDoomyPath() + File.separator + "temp";
 		}
 
 	}
@@ -435,7 +435,7 @@ public final class DoomyEnvironment
 		@Override
 		public String getSystemTempPath()
 		{
-			return OSUtils.getTempDirectoryPath();
+			return StringUtils.addEndingSequence(getApplicationCachePath(), File.separator) + "temp";
 		}
 	}
 	

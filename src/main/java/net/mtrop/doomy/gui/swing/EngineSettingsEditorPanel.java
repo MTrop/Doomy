@@ -104,7 +104,7 @@ public class EngineSettingsEditorPanel extends JPanel
 		this.settings = new EngineSettings(startingSettings);
 		
 		this.planComboField = comboField(comboBox(Arrays.asList(LauncherManager.PlanType.values()), (v) -> switchPlanFields(v, this.settings)));
-		this.planFieldPanel = containerOf();
+		this.planFieldPanel = containerOf(borderLayout());
 		
 		this.normalWorkingDirectoryPathField = fileField(null, "...", 
 			(current) -> {
@@ -218,7 +218,11 @@ public class EngineSettingsEditorPanel extends JPanel
 						gui.formField("engine.settings.plan", planComboField)
 					))
 				)),
-				node(planFieldPanel),
+				node(gui.createTitlePanel(language.getText("engine.settings.paths.title"),
+					containerOf(
+						node(planFieldPanel)
+					)
+				)),
 				node(gui.createTitlePanel(language.getText("engine.settings.switches.title"),
 					containerOf(
 						node(gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, labelWidth),
@@ -249,6 +253,7 @@ public class EngineSettingsEditorPanel extends JPanel
 		);
 		
 		this.planComboField.setValue(startingSettings.plan.planTypeId);
+		switchPlanFields(startingSettings.plan.planTypeId, startingSettings);
 	}
 	
 	private void createEnginePlanCards()
@@ -269,15 +274,7 @@ public class EngineSettingsEditorPanel extends JPanel
 			gui.formField("engine.settings.serverfile", serverFileNameField),
 			gui.formField("engine.settings.commandline", commandLineField)
 		));
-		planPathFields.put(LauncherManager.PlanType.APPIMAGE, ArrayUtils.arrayOf(
-			gui.formField("engine.settings.workingdir", normalWorkingDirectoryPathField),
-			gui.formField("engine.settings.appimage", packageField),
-			gui.formField("engine.settings.appimagecommandline", packageCommandLineField),
-			gui.formField("engine.settings.clientimage", clientFileNameField),
-			gui.formField("engine.settings.setupimage", setupFileNameField),
-			gui.formField("engine.settings.serverimage", serverFileNameField),
-			gui.formField("engine.settings.commandline", commandLineField)
-		));
+		/*
 		planPathFields.put(LauncherManager.PlanType.FLATPAK, ArrayUtils.arrayOf(
 			gui.formField("engine.settings.workingdir", normalWorkingDirectoryPathField),
 			gui.formField("engine.settings.flatpak", packageField),
@@ -287,13 +284,23 @@ public class EngineSettingsEditorPanel extends JPanel
 			gui.formField("engine.settings.serverimage", serverFileNameField),
 			gui.formField("engine.settings.commandline", commandLineField)
 		));
+		planPathFields.put(LauncherManager.PlanType.APPIMAGE, ArrayUtils.arrayOf(
+			gui.formField("engine.settings.workingdir", normalWorkingDirectoryPathField),
+			gui.formField("engine.settings.appimage", packageField),
+			gui.formField("engine.settings.appimagecommandline", packageCommandLineField),
+			gui.formField("engine.settings.clientimage", clientFileNameField),
+			gui.formField("engine.settings.setupimage", setupFileNameField),
+			gui.formField("engine.settings.serverimage", serverFileNameField),
+			gui.formField("engine.settings.commandline", commandLineField)
+		));
+		*/
 	}
 	
 	private void switchPlanFields(LauncherManager.PlanType type, EngineSettings settings)
 	{
 		FormFieldInfo[] fields = planPathFields.get(type);
 		planFieldPanel.removeAll();
-		planFieldPanel.add(gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, language.getInteger("engine.settings.labelwidth")), fields));
+		planFieldPanel.add(BorderLayout.CENTER, gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, language.getInteger("engine.settings.labelwidth")), fields));
 		
 		switch (type)
 		{
@@ -314,15 +321,7 @@ public class EngineSettingsEditorPanel extends JPanel
 				serverFileNameField.setValue(settings.plan.serverName);
 				commandLineField.setValue(settings.plan.commandLine);
 				break;
-			case APPIMAGE:
-				normalWorkingDirectoryPathField.setValue(settings.plan.workDir != null ? new File(settings.plan.workDir) : null);
-				packageField.setValue(settings.plan.packageName);
-				packageCommandLineField.setValue(settings.plan.packageCommandLine);
-				clientFileNameField.setValue(settings.plan.clientName);
-				setupFileNameField.setValue(settings.plan.setupName);
-				serverFileNameField.setValue(settings.plan.serverName);
-				commandLineField.setValue(settings.plan.commandLine);
-				break;
+			/*
 			case FLATPAK:
 				normalWorkingDirectoryPathField.setValue(settings.plan.workDir != null ? new File(settings.plan.workDir) : null);
 				packageField.setValue(settings.plan.packageName);
@@ -332,8 +331,22 @@ public class EngineSettingsEditorPanel extends JPanel
 				serverFileNameField.setValue(settings.plan.serverName);
 				commandLineField.setValue(settings.plan.commandLine);
 				break;
+			case APPIMAGE:
+				normalWorkingDirectoryPathField.setValue(settings.plan.workDir != null ? new File(settings.plan.workDir) : null);
+				packageField.setValue(settings.plan.packageName);
+				packageCommandLineField.setValue(settings.plan.packageCommandLine);
+				clientFileNameField.setValue(settings.plan.clientName);
+				setupFileNameField.setValue(settings.plan.setupName);
+				serverFileNameField.setValue(settings.plan.serverName);
+				commandLineField.setValue(settings.plan.commandLine);
+				break;
+			*/
 		}
 		
+		// Refresh panel.
+		SwingUtils.invoke(() -> {
+			planFieldPanel.revalidate();
+		});
 	}
 	
 	private void clearFields()

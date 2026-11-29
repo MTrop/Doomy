@@ -16,6 +16,7 @@ import com.blackrook.sql.SQLConnector;
 import net.mtrop.doomy.DoomyEnvironment;
 import net.mtrop.doomy.DoomySetupException;
 import net.mtrop.doomy.struct.SingletonProvider;
+import net.mtrop.doomy.struct.LoggingFactory.Logger;
 import net.mtrop.doomy.struct.util.FileUtils;
 import net.mtrop.doomy.struct.util.IOUtils;
 import net.mtrop.doomy.struct.util.ObjectUtils;
@@ -26,6 +27,8 @@ import net.mtrop.doomy.struct.util.ObjectUtils;
  */
 public final class DatabaseManager
 {
+	/** Logger. */
+	private static final Logger LOG = LoggerManager.getLogger(DatabaseManager.class); 
 	// Singleton instance.
 	private static final SingletonProvider<DatabaseManager> INSTANCE = new SingletonProvider<>(() -> initializeDatabase());
 	
@@ -85,9 +88,11 @@ public final class DatabaseManager
 				for (; tableVersion < INIT_QUERIES.length; tableVersion++)
 				{
 					String resource = INIT_QUERIES[tableVersion];
+					LOG.debugf("Executing setup query: %s", resource);
 					try (InputStream in = IOUtils.openResource(resource))
 					{
 						conn.getUpdateResult(IOUtils.getTextualContents(in, "UTF-8"));
+						conn.getUpdateResult(QUERY_SET_TABLEVERSION, String.valueOf(tableVersion));
 					} 
 					catch (IOException e) 
 					{

@@ -3,6 +3,12 @@ Doomy (C) Matt Tropiano
 by Matt Tropiano et al. (see AUTHORS.txt)
 
 
+0.16.0
+------
+
+- `Changed` Switch to execution plans for executables versus flat config.
+
+
 0.15.0
 ------
 

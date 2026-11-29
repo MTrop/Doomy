@@ -15,6 +15,7 @@ import java.io.PrintWriter;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 import net.mtrop.doomy.DoomyCommon;
@@ -30,6 +31,7 @@ import net.mtrop.doomy.struct.SingletonProvider;
 import net.mtrop.doomy.struct.UnzipSet;
 import net.mtrop.doomy.struct.InstancedFuture;
 import net.mtrop.doomy.struct.util.ArrayUtils;
+import net.mtrop.doomy.struct.util.EnumUtils;
 import net.mtrop.doomy.struct.util.FileUtils;
 import net.mtrop.doomy.struct.util.IOUtils;
 import net.mtrop.doomy.struct.util.ObjectUtils;
@@ -308,7 +310,7 @@ public final class LauncherManager
 				commandList.add("-c");
 					commandList.add("C:");
 				commandList.add("-c");
-					commandList.add(settings.plan.clientName + " @" + cmdlineFile.getPath());
+					commandList.add((new File(settings.plan.clientName)).getName() + " @" + cmdlineFile.getPath());
 				commandList.add("-c");
 					commandList.add("exit");
 				if (settings.plan.packageCommandLine != null)
@@ -358,38 +360,40 @@ public final class LauncherManager
 			}
 		},
 		
+		/*
 		FLATPAK
 		{
 			@Override
 			public void checkValidity(Engine engine, ExecutionPlan plan) throws LaunchException
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
+				throw new LaunchException("Flatpaks are not supported yet.");
 			}
 
 			@Override
 			public void setupRuntimeFiles(LaunchContext context, Preset preset, File tempDirectory) throws LaunchException
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
 			}
 
 			@Override
 			public ProcessCallable createSetupProcess(ExecutionPlan plan) throws LaunchException
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
 				return null;
 			}
 
 			@Override
 			public ProcessCallable createClientProcess(LaunchContext context, EngineSettings settings, String[] extraArgs) throws LaunchException
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
 				return null;
 			}
 	
 			@Override
 			public ProcessCallable createServerProcess(LaunchContext context, EngineSettings settings, String[] extraArgs) throws LaunchException
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
 				return null;
 			}
 		},
@@ -399,38 +403,43 @@ public final class LauncherManager
 			@Override
 			public void checkValidity(Engine engine, ExecutionPlan plan) throws LaunchException 
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
+				throw new LaunchException("AppImages are not supported yet.");
 			}
 
 			@Override
 			public void setupRuntimeFiles(LaunchContext context, Preset preset, File tempDirectory) throws LaunchException
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
 			}
 
 			@Override
 			public ProcessCallable createSetupProcess(ExecutionPlan plan) throws LaunchException
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
 				return null;
 			}
 
 			@Override
 			public ProcessCallable createClientProcess(LaunchContext context, EngineSettings settings, String[] extraArgs) throws LaunchException
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
 				return null;
 			}
 	
 			@Override
 			public ProcessCallable createServerProcess(LaunchContext context, EngineSettings settings, String[] extraArgs) throws LaunchException
 			{
-				// TODO Auto-generated method stub
+				// TODO: Finish this.
 				return null;
 			}
 		},
+		*/
+		
 		;
 	
+		public static final Map<String, PlanType> VALUEMAP = EnumUtils.createCaseInsensitiveNameMap(PlanType.class); 
+		
 	}
 
 	// =======================================================================
@@ -444,7 +453,7 @@ public final class LauncherManager
 	
 	private static File checkTempDirectory() throws LaunchException
 	{
-		File tempDirectory = new File(DoomyEnvironment.getApplicationCachePath());
+		File tempDirectory = new File(DoomyEnvironment.getSystemTempPath());
 		
 		if (!FileUtils.createPath(tempDirectory.getAbsolutePath()))
 			throw new LaunchException("Could not create temp directory '" + tempDirectory.getPath() + "'.");
@@ -728,6 +737,11 @@ public final class LauncherManager
 		LaunchContext context = new LaunchContext();
 		context.handler = handler;
 		context.preset = preset;
+		
+		if (settings.saveDirectorySwitch != null)
+			context.saveDir = presetDirectory;
+		if (settings.screenshotDirectorySwitch != null)
+			context.screenshotDir = presetDirectory;
 		
 		handler.outln("Prepare WADS...");
 		settings.plan.planTypeId.setupRuntimeFiles(context, preset, tempDirectory);

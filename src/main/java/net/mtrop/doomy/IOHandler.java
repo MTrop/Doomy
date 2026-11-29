@@ -85,7 +85,7 @@ public interface IOHandler extends AutoCloseable
 	 */
 	default void errf(String message, Object ... params)
 	{
-		out(String.format(message, params));
+		err(String.format(message, params));
 	}
 
 	/**
