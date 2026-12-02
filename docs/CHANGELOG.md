@@ -6,6 +6,7 @@ by Matt Tropiano et al. (see AUTHORS.txt)
 0.16.0
 ------
 
+- `Added` Current User mode to installers.
 - `Changed` Switch to execution plans for executables versus flat config.
 
 

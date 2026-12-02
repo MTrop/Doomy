@@ -44,8 +44,11 @@ WizardStyle=modern
 WizardImageFile=installer-image.bmp
 WizardImageStretch=yes
 
-AppCopyright=(C) 2019-2025 Matt Tropiano
+PrivilegesRequired=lowest
+PrivilegesRequiredOverridesAllowed=dialog
+UsePreviousPrivileges=yes
 
+AppCopyright=(C) 2019-2026 Matt Tropiano
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -85,7 +88,10 @@ begin
 
         if WizardIsTaskSelected('envPath') then
         begin
-            EnvAddPath(appPath);
+        	if IsAdminInstallMode then
+            	EnvAddPath(appPath)
+            else
+            	EnvAddPathUser(appPath);
         end;
     end;
 end;
@@ -95,5 +101,6 @@ begin
     if (CurUninstallStep = usPostUninstall) then
     begin
         EnvRemovePath(ExpandConstant('{app}'));
+        EnvRemovePathUser(ExpandConstant('{app}'));
     end;
 end;
