@@ -78,6 +78,7 @@ INSERT INTO EngineTemplateSettings (engineTemplateId, name, value) VALUES
 	((SELECT id FROM EngineTemplates WHERE name = 'dsda-doom'), 'switch.file', '-file'),
 	((SELECT id FROM EngineTemplates WHERE name = 'dsda-doom'), 'switch.iwad', '-iwad'),
 	((SELECT id FROM EngineTemplates WHERE name = 'dsda-doom'), 'switch.dehacked', '-deh'),
+	((SELECT id FROM EngineTemplates WHERE name = 'dsda-doom'), 'switch.save.dir', '-save'),
 	((SELECT id FROM EngineTemplates WHERE name = 'dsda-doom'), 'switch.screenshots.dir', '-shotdir'),
 	((SELECT id FROM EngineTemplates WHERE name = 'dsda-doom'), 'regex.demos', '.+\.lmp'),
 
