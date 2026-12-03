@@ -174,6 +174,8 @@ public final class EngineManager
 		} catch (SQLException e) {
 			throw new SQLRuntimeException(e);
 		}
+		if (out != null)
+			engineExecutionPlanManager.createNew(out);
 		return out;
 	}
 	
@@ -196,6 +198,8 @@ public final class EngineManager
 		} catch (SQLException e) {
 			throw new SQLRuntimeException(e);
 		}
+		if (out != null)
+			engineExecutionPlanManager.createNew(out);
 		return out;
 	}
 	

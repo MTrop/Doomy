@@ -122,11 +122,16 @@ public class EngineTableControlPanel extends JPanel
 		if (!checkPlanPaths(settings))
 			return;
 		
-		engineManager.addEngine(name);
-		if (!engineConfigManager.setEngineSettings(name, settings))
+		Long eid = engineManager.addEngine(name);
+		if (eid != null)
 		{
-			SwingUtils.error(this, language.getText("engine.add.error.settings.save"));
-			engineManager.removeEngine(name);
+			settings.engineId = eid;
+			settings.plan.engineId = eid;
+			if (!engineConfigManager.setEngineSettings(name, settings))
+			{
+				SwingUtils.error(this, language.getText("engine.add.error.settings.save"));
+				engineManager.removeEngine(name);
+			}
 		}
 	}
 

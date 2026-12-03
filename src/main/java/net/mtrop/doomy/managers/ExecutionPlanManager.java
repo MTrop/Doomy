@@ -102,7 +102,7 @@ public class ExecutionPlanManager
 	 */
 	public static class ExecutionPlan
 	{
-		public int engineId;
+		public long engineId;
 		public LauncherManager.PlanType planTypeId;
 		public String workDir;
 		public String packageName;
