@@ -3,6 +3,7 @@ package net.mtrop.doomy.managers;
 import com.blackrook.sql.SQLConnection;
 
 import net.mtrop.doomy.DoomySetupException;
+import net.mtrop.doomy.managers.LauncherManager.PlanType;
 import net.mtrop.doomy.struct.SingletonProvider;
 
 /**
@@ -111,6 +112,11 @@ public class ExecutionPlanManager
 		public String setupName;
 		public String serverName;
 		public String commandLine;
+		
+		public ExecutionPlan()
+		{
+			this.planTypeId = PlanType.NORMAL; 
+		}
 	}
 	
 }

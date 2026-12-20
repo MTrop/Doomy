@@ -334,7 +334,7 @@ public final class EngineConfigManager
 
 		public EngineSettings()
 		{
-			// defaults
+			this.plan = new ExecutionPlan();
 		}
 		
 		public EngineSettings(EngineSettings original)
