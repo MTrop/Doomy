@@ -3,6 +3,12 @@ Doomy (C) Matt Tropiano
 by Matt Tropiano et al. (see AUTHORS.txt)
 
 
+0.16.1
+------
+
+- `Fixed` NPEs on trying to add a new engine. (Issue #21)
+
+
 0.16.0
 ------
 
