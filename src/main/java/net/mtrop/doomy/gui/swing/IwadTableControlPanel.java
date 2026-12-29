@@ -121,15 +121,16 @@ public class IwadTableControlPanel extends JPanel
 			}
 		);
 		
-		Boolean doAdd = modal(this, language.getText("iwads.add.title"), containerOf(dimension(350, 64),
-				node(gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, language.getInteger("iwads.add.form.width")), 
-					gui.formField("iwads.add.form.name", wadNameField),
-					gui.formField("iwads.add.form.path", wadPathField)
-				))
+		int labelWidth = FormModal.labelWidth(language.getInteger("iwads.add.form.width"),
+			language.getText("iwads.add.form.name"), language.getText("iwads.add.form.path"));
+		Boolean doAdd = FormModal.open(this, language.getText("iwads.add.title"),
+			gui.createForm(form(labelWidth),
+				gui.formField("iwads.add.form.name", wadNameField),
+				gui.formField("iwads.add.form.path", wadPathField)
 			),
 			gui.createChoiceFromLanguageKey("iwads.add.choice.add", (Boolean)true),
 			gui.createChoiceFromLanguageKey("choice.cancel", (Boolean)false)
-		).openThenDispose();
+		);
 		
 		if (doAdd != Boolean.TRUE)
 			return;

@@ -42,8 +42,6 @@ import net.mtrop.doomy.managers.PresetManager.PresetInfo;
 import net.mtrop.doomy.managers.WADManager.WAD;
 import net.mtrop.doomy.managers.EngineManager;
 import net.mtrop.doomy.managers.EngineManager.Engine;
-import net.mtrop.doomy.struct.swing.FormFactory.JFormPanel.LabelJustification;
-import net.mtrop.doomy.struct.swing.FormFactory.JFormPanel.LabelSide;
 import net.mtrop.doomy.struct.swing.SwingUtils;
 import net.mtrop.doomy.struct.swing.TableFactory.SelectionPolicy;
 import net.mtrop.doomy.struct.util.IOUtils;
@@ -204,21 +202,24 @@ public class PresetTableControlPanel extends JPanel
 		final JFormField<String> presetNameField = stringField(true, true);
 		final JFormField<String> commandLineField = stringField(false, true);
 		
-		Boolean ok = modal(this, language.getText("preset.create.title"), 
-			ObjectUtils.apply(new JPanel(), (panel) -> containerOf(panel, dimension(350, 200), boxLayout(panel, BoxAxis.Y_AXIS),
-				node(gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, language.getInteger("preset.create.labelwidth")),
+		int labelWidth = FormModal.labelWidth(language.getInteger("preset.create.labelwidth"),
+			language.getText("preset.create.name"), language.getText("preset.create.engine"),
+			language.getText("preset.create.iwad"), language.getText("preset.create.commandline"));
+		Boolean ok = FormModal.open(this, language.getText("preset.create.title"),
+			containerOf(borderLayout(),
+				node(BorderLayout.NORTH, gui.createForm(form(labelWidth),
 					gui.formField("preset.create.name", presetNameField),
 					gui.formField("preset.create.engine", engineField),
 					gui.formField("preset.create.iwad", iwadField)
 				)),
-				node(presetWadsSelectionPanel),
-				node(gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, language.getInteger("preset.create.labelwidth")),
+				node(BorderLayout.CENTER, presetWadsSelectionPanel),
+				node(BorderLayout.SOUTH, gui.createForm(form(labelWidth),
 					gui.formField("preset.create.commandline", commandLineField)
 				))
-			)),
+			),
 			gui.createChoiceFromLanguageKey("preset.create.choice", (Boolean)true),
 			gui.createChoiceFromLanguageKey("choice.cancel", (Boolean)false)
-		).openThenDispose();
+		);
 		
 		if (ok != Boolean.TRUE)
 			return;
