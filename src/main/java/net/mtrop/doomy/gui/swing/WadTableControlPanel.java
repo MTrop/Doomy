@@ -103,19 +103,15 @@ public class WadTableControlPanel extends JPanel
 
 		this.messenger.subscribe(MessengerManager.CHANNEL_WADS_CHANGED, (message) -> wadTable.refreshWADs());
 
-		containerOf(this, borderLayout(8, 0),
-			node(BorderLayout.CENTER, wadTable),
-			node(BorderLayout.EAST, containerOf(dimension(language.getInteger("wads.actions.width"), 1), borderLayout(),
-				node(BorderLayout.NORTH, containerOf(gridLayout(0, 1, 0, 2),
-					node(button(openAction)),
-					node(button(addAction)),
-					node(button(textAction)),
-					node(button(renameAction)),
-					node(button(removeAction)),
-					node(button(scanAction)),
-					node(button(cleanupAction))
-				)),
-				node(BorderLayout.CENTER, containerOf())
+		containerOf(this, borderLayout(),
+			node(BorderLayout.CENTER, ActionSidebar.create(wadTable, language.getInteger("wads.actions.width"),
+				node(button(openAction)),
+				node(button(addAction)),
+				node(button(textAction)),
+				node(button(renameAction)),
+				node(button(removeAction)),
+				node(button(scanAction)),
+				node(button(cleanupAction))
 			))
 		);
 	}

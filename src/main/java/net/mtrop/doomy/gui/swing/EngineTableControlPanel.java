@@ -82,19 +82,15 @@ public class EngineTableControlPanel extends JPanel
 
 		this.messenger.subscribe(MessengerManager.CHANNEL_ENGINES_CHANGED, (message) -> engineTable.refreshEngines());
 		
-		containerOf(this, borderLayout(8, 0),
-			node(BorderLayout.CENTER, engineTable),
-			node(BorderLayout.EAST, containerOf(dimension(language.getInteger("engine.actions.width"), 1), borderLayout(),
-				node(BorderLayout.NORTH, containerOf(gridLayout(0, 1, 0, 2),
-					node(button(openFolderAction)),
-					node(button(setupAction)),
-					node(button(addAction)),
-					node(button(renameAction)),
-					node(button(copyAction)),
-					node(button(editAction)),
-					node(button(removeAction))
-				)),
-				node(BorderLayout.CENTER, containerOf())
+		containerOf(this, borderLayout(),
+			node(BorderLayout.CENTER, ActionSidebar.create(engineTable, language.getInteger("engine.actions.width"),
+				node(button(openFolderAction)),
+				node(button(setupAction)),
+				node(button(addAction)),
+				node(button(renameAction)),
+				node(button(copyAction)),
+				node(button(editAction)),
+				node(button(removeAction))
 			))
 		);
 	}

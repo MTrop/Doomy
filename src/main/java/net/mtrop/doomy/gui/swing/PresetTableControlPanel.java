@@ -99,6 +99,8 @@ public class PresetTableControlPanel extends JPanel
 
 		this.launchOtherbutton = button("\u25bc" /* Black Down-pointing Triangle */, this::doLaunchOptionsPopupTrigger); 
 
+		this.launchOtherbutton.setToolTipText(language.getText("preset.launch.title.args"));
+
 		this.launchPopupMenu = popupMenu(
 			menuItem(launchArgsAction)
 		);
@@ -107,20 +109,16 @@ public class PresetTableControlPanel extends JPanel
 
 		this.messenger.subscribe(MessengerManager.CHANNEL_PRESETS_CHANGED, (message) -> presetTable.refreshPresets());
 		
-		containerOf(this, borderLayout(8, 0),
-			node(BorderLayout.CENTER, presetTable),
-			node(BorderLayout.EAST, containerOf(dimension(language.getInteger("preset.actions.width"), 1), borderLayout(),
-				node(BorderLayout.NORTH, containerOf(gridLayout(0, 1, 0, 2),
-					node(button(createAction)),
-					node(button(removeAction)),
-					node(button(openFolderAction)),
-					node(button(cleanupFoldersAction)),
-					node(containerOf(borderLayout(),
-						node(BorderLayout.CENTER, button(launchAction)),
-						node(BorderLayout.LINE_END, launchOtherbutton)
-					))
-				)),
-				node(BorderLayout.CENTER, containerOf())
+		containerOf(this, borderLayout(),
+			node(BorderLayout.CENTER, ActionSidebar.create(presetTable, language.getInteger("preset.actions.width"),
+				node(button(createAction)),
+				node(button(removeAction)),
+				node(button(openFolderAction)),
+				node(button(cleanupFoldersAction)),
+				node(containerOf(borderLayout(),
+					node(BorderLayout.CENTER, button(launchAction)),
+					node(BorderLayout.LINE_END, launchOtherbutton)
+				))
 			))
 		);
 	}

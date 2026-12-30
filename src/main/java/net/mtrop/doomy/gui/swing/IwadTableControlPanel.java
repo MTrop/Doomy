@@ -84,18 +84,14 @@ public class IwadTableControlPanel extends JPanel
 
 		this.messenger.subscribe(MessengerManager.CHANNEL_IWADS_CHANGED, (message) -> iwadTable.refreshIWADs());
 		
-		containerOf(this, borderLayout(8, 0),
-			node(BorderLayout.CENTER, iwadTable),
-			node(BorderLayout.EAST, containerOf(dimension(language.getInteger("iwads.actions.width"), 1), borderLayout(),
-				node(BorderLayout.NORTH, containerOf(gridLayout(0, 1, 0, 2),
-					node(button(openAction)),
-					node(button(addAction)),
-					node(button(renameAction)),
-					node(button(removeAction)),
-					node(button(scanAction)),
-					node(button(cleanupAction))
-				)),
-				node(BorderLayout.CENTER, containerOf())
+		containerOf(this, borderLayout(),
+			node(BorderLayout.CENTER, ActionSidebar.create(iwadTable, language.getInteger("iwads.actions.width"),
+				node(button(openAction)),
+				node(button(addAction)),
+				node(button(renameAction)),
+				node(button(removeAction)),
+				node(button(scanAction)),
+				node(button(cleanupAction))
 			))
 		);
 	}

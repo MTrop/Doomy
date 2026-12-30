@@ -170,20 +170,18 @@ public class IdGamesSearchControlPanel extends JPanel
 		);
 			
 		Container mainContainer = containerOf(borderLayout(8, 8),
-			node(BorderLayout.CENTER, containerOf(borderLayout(0, 8),
-				node(BorderLayout.NORTH, gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, language.getInteger("idgames.search.labelwidth")),
-					gui.formField("idgames.search.for", searchField),
-					gui.formField("idgames.search.field", fieldTypeField),
-					gui.formField("field.blank", searchButtonField)
-				)),
-				node(BorderLayout.CENTER, scroll(resultsTable))
-			)),
-			node(BorderLayout.EAST, containerOf(dimension(language.getInteger("idgames.actions.width"), 1), borderLayout(),
-				node(BorderLayout.NORTH, containerOf(gridLayout(0, 1, 0, 2),
-					node(button(fileInfoAction)),
-					node(button(downloadAction))
-				)),
-				node(BorderLayout.CENTER, containerOf())
+			node(BorderLayout.CENTER, ActionSidebar.create(
+				containerOf(borderLayout(0, 8),
+					node(BorderLayout.NORTH, gui.createForm(form(LabelSide.LEADING, LabelJustification.LEADING, language.getInteger("idgames.search.labelwidth")),
+						gui.formField("idgames.search.for", searchField),
+						gui.formField("idgames.search.field", fieldTypeField),
+						gui.formField("field.blank", searchButtonField)
+					)),
+					node(BorderLayout.CENTER, scroll(resultsTable))
+				),
+				language.getInteger("idgames.actions.width"),
+				node(button(fileInfoAction)),
+				node(button(downloadAction))
 			)),
 			node(BorderLayout.SOUTH, statusLabel)
 		);
